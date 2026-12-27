@@ -326,6 +326,12 @@ section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
 
 .textseite {
     max-width: 46rem;
+    hyphens: auto;
+}
+
+.textseite h2 {
+    margin-top: 2rem;
+    font-size: 1.35rem;
 }
 
 /* Footer */
