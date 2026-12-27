@@ -250,7 +250,9 @@ section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
 
 .band { background: var(--rot-hell); }
 
-/* Leistungen: cards in one column, on wide screens the note beside them. */
+/* Leistungen: cards in one column, on wide screens the note beside them.
+   Cards are at most 650px (40.625rem) wide, the note half of that. */
+#leistungen .wrap { max-width: 40.625rem; }
 .karten {
     display: grid;
     gap: 1.25rem;
@@ -265,12 +267,13 @@ section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
 
 .karte p { margin: 0; }
 
-/* The note about home visits is secondary: a soft panel, so the cards stay in front. */
+/* The note about home visits is secondary: framed like the cards. */
 .hinweis {
     margin-top: 1.75rem;
     padding: 1.75rem;
+    border: 1px solid var(--rand);
     border-radius: var(--radius);
-    background: var(--grund);
+    background: var(--flaeche);
 }
 
 .hinweis-symbol {
@@ -284,6 +287,9 @@ section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
 .hinweis .button { margin-top: 0.25rem; }
 
 @media (min-width: 56rem) {
+    /* 650px cards + 40px gap + 325px note */
+    #leistungen .wrap { max-width: 63.4375rem; }
+
     .spalten {
         display: grid;
         grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
