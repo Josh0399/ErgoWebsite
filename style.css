@@ -184,32 +184,35 @@ section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
     line-height: 1.5;
 }
 
-.punkte {
+/* The dot circle can sit in three places, see punkte.js. Each keeps its size when empty. */
+.punkte-start,
+.punkte-platz,
+.punkte-ziel {
+    aspect-ratio: 253 / 236;
+}
+
+.punkte-start {
     justify-self: center;
     width: min(100%, 22rem);
-    height: auto;
-    overflow: visible;
-    fill: var(--rot);
 }
+
+.punkte-platz,
+.punkte-ziel { width: 4.5rem; }
+
+.titelzeile {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.titelzeile h2 { margin: 0; }
 
 .punkte {
-    animation: herunterrollen 1.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-}
-
-.punkte circle {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: auftauchen 0.5s ease-out backwards;
-    animation-delay: calc(var(--i) * 0.1s);
-}
-
-/* The travelling copy, positioned by punkte.js. It never blocks a tap or click. */
-.laeufer {
-    position: fixed;
-    top: 0;
-    left: 0;
+    position: relative;
     z-index: 1;
-    display: none;
+    display: block;
+    width: 100%;
     height: auto;
     overflow: visible;
     fill: var(--rot);
@@ -217,16 +220,21 @@ section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
     pointer-events: none;
 }
 
-.laeufer.auf-rot { fill: #fff; }
+.punkte-ziel .punkte { fill: #fff; }
 
-/* Landing spot in the footer for the travelling dots. */
-.punkte-ziel {
-    width: 4.5rem;
-    aspect-ratio: 253 / 236;
+.punkte:not(.bewegt) {
+    animation: herunterfallen 1.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
-@keyframes herunterrollen {
-    from { transform: translateY(-3rem) rotate(-150deg); }
+.punkte:not(.bewegt) circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: auftauchen 0.5s ease-out backwards;
+    animation-delay: calc(var(--i) * 0.1s);
+}
+
+@keyframes herunterfallen {
+    from { transform: translateY(-3rem); }
 }
 
 @keyframes auftauchen {
@@ -325,10 +333,11 @@ footer a:focus-visible { outline-color: #fff; }
 
 @media (max-width: 48rem) {
     .willkommen { grid-template-columns: minmax(0, 1fr); }
-    .punkte { order: -1; width: 9rem; }
+    .punkte-start { order: -1; width: 9rem; }
+    .punkte-platz { width: 3.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .punkte, .punkte circle { animation: none; }
+    .punkte:not(.bewegt), .punkte:not(.bewegt) circle { animation: none; }
 }
