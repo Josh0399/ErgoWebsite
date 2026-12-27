@@ -192,16 +192,37 @@ section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
     fill: var(--rot);
 }
 
-/* The class is set by the script in index.html. Without it the dots just stay visible. */
-.punkte.spielt {
+.punkte {
     animation: herunterrollen 1.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
-.punkte.spielt circle {
+.punkte circle {
     transform-box: fill-box;
     transform-origin: center;
     animation: auftauchen 0.5s ease-out backwards;
     animation-delay: calc(var(--i) * 0.1s);
+}
+
+/* The travelling copy, positioned by punkte.js. It never blocks a tap or click. */
+.laeufer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    display: none;
+    height: auto;
+    overflow: visible;
+    fill: var(--rot);
+    transform-origin: 0 0;
+    pointer-events: none;
+}
+
+.laeufer.auf-rot { fill: #fff; }
+
+/* Landing spot in the footer for the travelling dots. */
+.punkte-ziel {
+    width: 4.5rem;
+    aspect-ratio: 253 / 236;
 }
 
 @keyframes herunterrollen {
@@ -309,5 +330,5 @@ footer a:focus-visible { outline-color: #fff; }
 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .punkte.spielt, .punkte.spielt circle { animation: none; }
+    .punkte, .punkte circle { animation: none; }
 }
