@@ -265,24 +265,50 @@ section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
 
 .karte p { margin: 0; }
 
+/* The note about home visits: a red panel like the logo. */
 .hinweis {
     margin-top: 1.25rem;
-    border-left: 0.5rem solid var(--rot);
+    padding: clamp(1.75rem, 4vw, 2.75rem);
+    border-radius: var(--radius);
+    background: var(--rot);
+    color: #fff;
 }
 
-/* Three lines per card. Narrow screens wrap the text on their own. */
-@media (max-width: 40rem) {
-    .zeile { display: none; }
+.hinweis-symbol {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    margin-bottom: 1.5rem;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--rot);
 }
 
-@media (min-width: 40.01rem) {
-    .karte p { min-height: calc(3 * 1.65em); }
+.hinweis-symbol .icon { width: 2.2rem; height: 2.2rem; }
+
+.hinweis-gross {
+    font-size: 1.35em;
+    font-weight: 700;
+    line-height: 1.4;
+    text-wrap: balance;
 }
 
-@media (min-width: 66rem) {
+.hinweis .button {
+    margin-top: 0.75rem;
+    border-color: #fff;
+    background: #fff;
+    color: var(--rot-dunkel);
+}
+
+.hinweis .button:hover { background: var(--rot-hell); }
+
+.hinweis .button:focus-visible { outline-color: #fff; }
+
+@media (min-width: 56rem) {
     .spalten {
         display: grid;
-        grid-template-columns: 47rem minmax(0, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 1.25rem;
     }
 
@@ -293,8 +319,6 @@ section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
         align-self: start;
         margin-top: 0;
     }
-
-    .hinweis br { display: none; }
 }
 
 .kontakt-liste {
