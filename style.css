@@ -223,14 +223,14 @@ section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
 .punkte-ziel .punkte { fill: #fff; }
 
 .punkte:not(.bewegt) {
-    animation: herunterfallen 1.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation: herunterfallen 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .punkte:not(.bewegt) circle {
     transform-box: fill-box;
     transform-origin: center;
-    animation: auftauchen 0.5s ease-out backwards;
-    animation-delay: calc(var(--i) * 0.1s);
+    animation: auftauchen 0.3s ease-out backwards;
+    animation-delay: calc(var(--i) * 0.04s);
 }
 
 @keyframes herunterfallen {
@@ -265,11 +265,12 @@ section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
 
 .karte p { margin: 0; }
 
-/* The note about home visits is secondary: no box, so the cards stay in front. */
+/* The note about home visits is secondary: a soft panel, so the cards stay in front. */
 .hinweis {
     margin-top: 1.75rem;
-    padding: 0.25rem 0 0.25rem 1.5rem;
-    border-left: 3px solid var(--rot);
+    padding: 1.75rem;
+    border-radius: var(--radius);
+    background: var(--grund);
 }
 
 .hinweis-symbol {
