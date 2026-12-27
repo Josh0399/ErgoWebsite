@@ -3,7 +3,8 @@
 (function () {
     var punkte = document.querySelector('.punkte');
     var start = document.querySelector('.punkte-start');
-    var leistungen = document.querySelector('.punkte-platz');
+    var leistungen = document.querySelector('#leistungen .punkte-platz');
+    var mobil = window.matchMedia('(max-width: 55.99rem)');
     var kontakt = document.querySelector('#kontakt .punkte-platz');
     var footer = document.querySelector('.punkte-ziel');
     if (!punkte || !start || !leistungen || !kontakt || !footer
@@ -19,6 +20,12 @@
     }
 
     function pruefe() {
+        // On narrow screens nothing moves: CSS shows still dots next to the headings.
+        if (mobil.matches) {
+            if (punkte.parentNode !== start) start.appendChild(punkte);
+            return;
+        }
+
         var platz = gesuchterPlatz();
         if (punkte.parentNode === platz) return;
 
