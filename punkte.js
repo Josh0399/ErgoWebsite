@@ -1,16 +1,19 @@
-// The dot circle has three places: the top, next to "Leistungen" and the footer.
+// The dot circle has four places: the top, next to "Leistungen", next to "Kontakt" and the footer.
 // It is moved into the matching place and then hops there from where it was.
 (function () {
     var punkte = document.querySelector('.punkte');
     var start = document.querySelector('.punkte-start');
     var leistungen = document.querySelector('.punkte-platz');
+    var kontakt = document.querySelector('#kontakt .punkte-platz');
     var footer = document.querySelector('.punkte-ziel');
-    if (!punkte || !start || !leistungen || !footer
+    if (!punkte || !start || !leistungen || !kontakt || !footer
         || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     function gesuchterPlatz() {
         if (window.scrollY === 0) return start;
-        if (footer.getBoundingClientRect().bottom <= window.innerHeight) return footer;
+        // 2px tolerance: zoomed browsers report fractional scroll positions.
+        if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) return footer;
+        if (leistungen.getBoundingClientRect().top <= 16) return kontakt;
         if (leistungen.getBoundingClientRect().top < window.innerHeight * 0.85) return leistungen;
         return start;
     }
@@ -38,7 +41,7 @@
                 fill: farbeVorher
             },
             { transform: 'none', fill: getComputedStyle(punkte).fill }
-        ], { duration: 450, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+        ], { duration: 1100, easing: 'ease-in-out' });
     }
 
     window.addEventListener('scroll', pruefe, { passive: true });
