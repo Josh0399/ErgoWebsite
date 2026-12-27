@@ -78,7 +78,7 @@ a:focus-visible {
 [id] { scroll-margin-top: 1rem; }
 
 .wrap {
-    width: min(100% - 2.5rem, 68rem);
+    width: min(100% - 2.5rem, 61rem);
     margin-inline: auto;
 }
 
@@ -174,9 +174,10 @@ section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
 
 .willkommen {
     display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    /* Same columns as .spalten, so text and service cards are equally wide. */
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     align-items: center;
-    gap: 3rem;
+    gap: 2.5rem;
 }
 
 .willkommen .lead {
@@ -250,9 +251,7 @@ section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
 
 .band { background: var(--rot-hell); }
 
-/* Leistungen: cards in one column, on wide screens the note beside them.
-   Cards are at most 650px (40.625rem) wide, the note half of that. */
-#leistungen .wrap { max-width: 40.625rem; }
+/* Leistungen: cards in one column, on wide screens the note beside them. */
 .karten {
     display: grid;
     gap: 1.25rem;
@@ -287,9 +286,6 @@ section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
 .hinweis .button { margin-top: 0.25rem; }
 
 @media (min-width: 56rem) {
-    /* 650px cards + 40px gap + 325px note */
-    #leistungen .wrap { max-width: 63.4375rem; }
-
     .spalten {
         display: grid;
         grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
@@ -372,7 +368,7 @@ footer a:focus-visible { outline-color: #fff; }
     gap: 1.5rem;
 }
 
-@media (max-width: 48rem) {
+@media (max-width: 55.99rem) {
     .willkommen { grid-template-columns: minmax(0, 1fr); }
     .punkte-start { order: -1; width: 9rem; }
     .punkte-platz { width: 3.5rem; }
