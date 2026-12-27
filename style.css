@@ -382,8 +382,18 @@ footer a:focus-visible { outline-color: #fff; }
 @media (max-width: 55.99rem) {
     .willkommen { grid-template-columns: minmax(0, 1fr); }
     /* Still dots next to each heading instead of the moving ones. */
-    .punkte-start,
-    .punkte-ziel { display: none; }
+    .punkte-start { display: none; }
+
+    /* A still white dot circle, centred above the footer links. */
+    .punkte-ziel {
+        display: block;
+        order: -1;
+        width: 5rem;
+        margin-inline: calc(50% - 2.5rem);
+        background: #fff;
+        -webkit-mask: url('img/punkte.svg') center / contain no-repeat;
+        mask: url('img/punkte.svg') center / contain no-repeat;
+    }
 
     .punkte-platz {
         display: block;
