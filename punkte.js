@@ -14,7 +14,8 @@
         if (window.scrollY === 0) return start;
         // 2px tolerance: zoomed browsers report fractional scroll positions.
         if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) return footer;
-        if (leistungen.getBoundingClientRect().top <= 16) return kontakt;
+        if (leistungen.getBoundingClientRect().top <= 16
+            || kontakt.getBoundingClientRect().top < window.innerHeight * 0.5) return kontakt;
         if (leistungen.getBoundingClientRect().top < window.innerHeight * 0.85) return leistungen;
         return start;
     }
