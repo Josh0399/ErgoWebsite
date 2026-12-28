@@ -1,262 +1,735 @@
+@font-face {
+    font-family: 'Ubuntu';
+    font-weight: 400;
+    font-display: swap;
+    src: url('fonts/ubuntu-400.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Ubuntu';
+    font-weight: 700;
+    font-display: swap;
+    src: url('fonts/ubuntu-700.woff2') format('woff2');
+}
+
+:root {
+    --rot: #d61031;
+    --rot-dunkel: #a50c26;
+    --gruen: #26432f;
+    --gruen-dunkel: #1e3628;
+    --gruen-tief: #16261b;
+    --gruen-mittel: #3c5d45;
+    --salbei: #86a488;
+    --gruen-hell: #dce7da;
+    --grund: #f6f1e6;
+    --sand: #efe7d4;
+    --flaeche: #fffdf7;
+    --text: #23291f;
+    --text-leise: #566056;
+    --text-hell: #f3efe1;
+    --rand: #ddd2b8;
+    --radius: 1.25rem;
+    /* img/punkte.svg, embedded: browsers block mask files when a page is opened from disk. */
+    --punkte: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 253 236' width='253' height='236' fill='%23d61031'%3E%3Ccircle cx='147' cy='191' r='24'/%3E%3Ccircle cx='97' cy='185' r='22'/%3E%3Ccircle cx='53' cy='156' r='19'/%3E%3Ccircle cx='38' cy='110' r='17'/%3E%3Ccircle cx='56' cy='66' r='14'/%3E%3Ccircle cx='101' cy='39' r='12'/%3E%3Ccircle cx='156' cy='37' r='9.5'/%3E%3Ccircle cx='201' cy='60' r='7'/%3E%3Ccircle cx='225' cy='101' r='4.5'/%3E%3C/svg%3E");
+    color-scheme: light;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* No font size here: the browser applies the visitor's own text size, see the text-scale meta tag. */
 html {
-    min-height: 100%;
+    scroll-behavior: smooth;
 }
 
 body {
-    margin: 0;
-    padding: 0;
-    font-family: 'Ubuntu', sans-serif !important;
-    font-size: xx-large;
-}
-h6 {
-    padding: 0px;
-    margin: 0px;
-}
-a {
-    cursor: pointer;
-}
-
-/*Header*/
-
-.header {
-    display: flex;
-    height: auto;
-    width: 100%;
-    align-items: flex-end;
-    justify-content: center;
-    margin-top: 3%;
-    flex-wrap: wrap;
-}
-
-.img-fluid {
-    max-width: 100%;
-    max-height: 100%;
-}
-
-.logo {
-    height: 175px;
-}
-
-.links {
-    display: inline-flex;
-    margin-right: 2%;
-    font-size: 100%;
-}
-
-.home {
-    padding-right: 3vh;
-}
-
-.link:link {
-    color: black;
-}
-
-.link:visited {
-    color: black;
-}
-
-.link:hover {
-    color: black;
-    text-decoration: underline;
-    text-decoration-color: #D61031;
-}
-
-.link:active {
-    color: #D61031;
-    text-decoration: underline;
-    text-decoration-color: #D61031;
-}
-
-/*Main page*/
-
-.mainhome {
-    
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    min-height: 100%;
-    column-gap: 100px;
-    row-gap: 50px;
-    margin-top: 5%;
-    margin-left: auto;
-    margin-right: auto;
-    width: 70%;
-}
-
-.mainitem {
-    height: auto;
-    background-color: rgb(233, 233, 233);
-    color: black;
-    box-shadow: 2px 2px lightgray;
-    border-radius: 20px; 
-    padding: 30px;
-    text-align: center;
-}
-.ueberuns {
-    grid-column-start: 2;
-    grid-column-end: 3;
-}
-
-.leistungen {
-    grid-column-start: 1;
-    grid-column-end: 2;
-}
-.kontakt {
-    grid-column-start: 1;
-    grid-column-end: 2;
-    max-height: 100%;
-}
-.infobox {
     display: flex;
     flex-direction: column;
-    grid-column-start: 2;
-    grid-column-end: 3;
-    
+    min-height: 100vh;
+    margin: 0;
+    background: var(--grund);
+    color: var(--text);
+    font-family: 'Ubuntu', system-ui, sans-serif;
+    font-size: 1.1875rem;
+    /* Keeps the text the same size while the web font is still loading. */
+    font-size-adjust: from-font;
+    line-height: 1.65;
+    /* Long German words may break before they push the page wider than the screen. */
+    overflow-wrap: anywhere;
 }
 
-.info {
-    border: 1px solid lightgray;
-    border-radius: 5px;
-    margin-bottom: 10px;
-    padding: 1vh;
+h1, h2, h3 {
+    margin: 0 0 1rem;
+    line-height: 1.25;
+    text-wrap: balance;
 }
 
+h1, h2, h3 { color: var(--gruen-dunkel); }
 
+h1 { font-size: clamp(2rem, 5vw, 3rem); }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); }
+h3 { font-size: 1.3rem; }
 
-/*icons*/
+p {
+    margin: 0 0 1rem;
+    text-wrap: pretty;
+}
 
-.icons {
-    position: fixed;
-    bottom: 5%;
-    right: 5%;
+img { max-width: 100%; height: auto; }
+
+a {
+    color: var(--rot);
+    text-underline-offset: 0.2em;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgb(214 16 49 / 20%);
+}
+
+a:hover { text-decoration-thickness: 3px; }
+
+a:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 3px;
+}
+
+[id] { scroll-margin-top: 1rem; }
+
+.wrap {
+    width: min(100% - 2rem, 72rem);
+    margin-inline: auto;
+}
+
+.skip {
+    position: absolute;
+    left: 1rem;
+    top: -10rem;
+    padding: 0.5rem 1rem;
+    background: var(--flaeche);
+}
+
+.skip:focus { top: 1rem; }
+
+/* Header */
+
+.kopf {
+    background: var(--grund);
+    border-bottom: 1px solid var(--rand);
+}
+
+.kopf .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1rem;
+}
+
+.logo img {
     display: block;
-    align-items: stretch;
+    width: 20rem;
 }
 
-.fa {
-    padding: 20px;
-    font-size: 30px;
-    width: 75px;
-    text-align: center;
+.kopf nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1.5rem;
+}
+
+.kopf nav a:not(.button) {
+    display: inline-block;
+    padding-block: 0.6rem;
+    color: var(--text);
+    font-weight: 700;
+    text-decoration-color: var(--rot);
+}
+
+.menue-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+}
+
+.kopf .menue-knopf { display: none; }
+
+.nur-mobil { display: none; }
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.6rem 1.4rem;
+    border: 2px solid var(--rot);
+    border-radius: 3rem;
+    background: var(--rot);
+    color: var(--flaeche);
+    font-weight: 700;
     text-decoration: none;
-    border-radius: 20px;
 }
 
-.fa:hover {
-    opacity: 0.7;
+.button:hover {
+    background: var(--rot-dunkel);
+    border-color: var(--rot-dunkel);
+    text-decoration: underline;
 }
 
-.fa-facebook {
-    background: #3B5998;
-    color: white;
+.button.leise {
+    background: var(--flaeche);
+    color: var(--rot);
 }
 
-.fa-instagram {
-    background: #125688;
-    color: white;
+.button.leise:hover { background: var(--sand); }
+
+.icon {
+    flex: none;
+    width: 1.4em;
+    height: 1.4em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
-/*Bilder mit Text Team site*/
+/* Main */
 
-.profilepics {
-    max-height: 100%;
+main:focus { outline: none; }
+
+main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
 }
 
-.team-grid-container {
-    
+/* On tall screens the last section reaches down to the footer. */
+#kontakt { flex: 1; }
+
+section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+
+/* Dark green sections with light text. */
+.dunkel {
+    background: var(--gruen-dunkel);
+    color: var(--text-hell);
+}
+
+.dunkel h1,
+.dunkel h2 { color: inherit; }
+
+.dunkel a:focus-visible { outline-color: var(--text-hell); }
+
+.dunkel .button.leise {
+    border-color: rgb(243 239 225 / 55%);
+    background: none;
+    color: var(--text-hell);
+}
+
+.dunkel .button.leise:hover {
+    border-color: var(--text-hell);
+    background: rgb(243 239 225 / 12%);
+}
+
+/* Green gradient with a faint dot pattern. */
+.start {
+    background:
+        radial-gradient(circle, rgb(243 239 225 / 5%) 1.6px, transparent 1.6px) 0 0 / 26px 26px,
+        linear-gradient(155deg, var(--gruen-dunkel), var(--gruen) 65%, var(--gruen-mittel));
+}
+
+.willkommen {
     display: grid;
-    grid-template-columns: 1fr 2fr 1fr 2fr;
-    margin-top: 5%;
-    width: 70%;
-    row-gap: 10px;
-    margin-left: auto;
-    margin-right: auto;
-
+    /* Same columns as .spalten, so text and service cards are equally wide. */
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 2.5rem;
 }
 
-.grid-item {
-    height: 200px;
+.willkommen .titelzeile { margin-bottom: 1.5rem; }
 
+.willkommen .lead {
+    margin-bottom: 1.75rem;
+    font-size: 1.35em;
+    line-height: 1.5;
 }
 
-.grid-item-b {
-    max-height: 100%;
-    max-width: auto;
-    justify-self: right;
+.willkommen p:not(.lead) { margin-bottom: 1.375rem; }
+
+.willkommen .aktionen { margin-top: 2rem; }
+
+/* The dot circle can sit in four places, see punkte.js. Each keeps its size when empty. */
+.punkte-start,
+.punkte-platz,
+.punkte-ziel {
+    aspect-ratio: 253 / 236;
 }
 
+.punkte-start {
+    justify-self: center;
+    width: min(100%, 22rem);
+}
 
-.grid-item-ut {
-    grid-column-start: 1;
-    grid-column-end: 5;
+.punkte-platz,
+.punkte-ziel { width: 4.5rem; }
+
+.titelzeile {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.titelzeile h1,
+.titelzeile h2 { margin: 0; }
+
+.punkte {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
     height: auto;
-    background-color: rgb(233, 233, 233);
-    color: black;
-    box-shadow: 2px 2px lightgray;
-    border-radius: 20px;
-    margin-bottom: 10vh;
-    padding: 1vh;
+    overflow: visible;
+    fill: var(--rot);
+    transform-origin: 0 0;
+    pointer-events: none;
 }
 
+.dunkel .punkte,
+.punkte-ziel .punkte { fill: var(--text-hell); }
 
-@media (max-width: 950px) {
-    .team-grid-container {
-        grid-template-columns: 1fr;
+.punkte:not(.bewegt) {
+    animation: herunterfallen 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.punkte:not(.bewegt) circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: auftauchen 0.3s ease-out backwards;
+    animation-delay: calc(var(--i) * 0.04s);
+}
+
+@keyframes herunterfallen {
+    from { transform: translateY(-3rem); }
+}
+
+@keyframes auftauchen {
+    from { opacity: 0; transform: scale(0); }
+}
+
+.aktionen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+/* Icon on a light green tile, used on all cards. */
+.symbol {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin-bottom: 1rem;
+    border-radius: 1rem;
+    background: var(--gruen-hell);
+    color: var(--gruen-dunkel);
+}
+
+.symbol .icon { width: 2rem; height: 2rem; }
+
+/* The service icons are drawn on a 48px grid, so they need thicker lines. */
+.symbol .icon[viewBox="0 0 48 48"] {
+    width: 2.25rem;
+    height: 2.25rem;
+    stroke-width: 3;
+}
+
+/* Leistungen: cards in one column, on wide screens the note beside them. */
+.karten {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.karte {
+    padding: 1.75rem clamp(1.1rem, 3vw, 1.75rem);
+    border: 1px solid var(--rand);
+    border-radius: var(--radius);
+    background: var(--flaeche);
+}
+
+.karte p { margin: 0; }
+
+.karten .karte { box-shadow: 0 2px 10px rgb(22 38 27 / 8%); }
+
+.karten p { color: var(--text-leise); }
+
+/* Contact cards: see-through panels on the dark green. */
+.dunkel .karte {
+    border-color: rgb(243 239 225 / 22%);
+    background: rgb(243 239 225 / 8%);
+}
+
+.dunkel .karte a { color: inherit; }
+
+/* Service cards: icon next to the title, the text below across the full width. */
+.karten .karte {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem 1rem;
+}
+
+.karten .symbol,
+.karten h3 { margin: 0; }
+
+.karten p { grid-column: 1 / -1; }
+
+/* The note about home visits is secondary: light green instead of white. */
+.hinweis {
+    margin-top: 1.75rem;
+    padding: 1.75rem;
+    border: 1px solid var(--salbei);
+    border-radius: var(--radius);
+    background: var(--gruen-hell);
+    color: var(--gruen-dunkel);
+}
+
+/* Red on white: home visit note and contact cards. */
+.hinweis .symbol,
+.dunkel .symbol {
+    background: var(--flaeche);
+    color: var(--rot);
+}
+
+.hinweis .button { margin-top: 0.25rem; }
+
+@media (min-width: 56rem) {
+    /* Room for the icon in its own column, title and text beside it. */
+    .karten .karte {
+        align-items: start;
+        gap: 0.5rem 1.5rem;
+    }
+
+    .karten .symbol { grid-row: 1 / span 2; }
+
+    .karten p { grid-column: 2; }
+
+    .spalten {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        gap: 2.5rem;
+    }
+
+    /* Stays on screen while the cards scroll past, until the column ends. */
+    .hinweis {
+        position: sticky;
+        top: 1rem;
+        align-self: start;
+        margin-top: 0;
+    }
+}
+
+.kontakt-liste {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1.25rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    font-style: normal;
+}
+
+.kontakt-liste a {
+    display: inline-block;
+    padding-block: 0.5rem;
+    font-weight: 700;
+}
+
+/* Desktop: the first two sections fill at least one screen, all use more of the width. */
+@media (min-width: 56rem) {
+    /* Text grows slightly with the window, from 1200px to about 1900px. */
+    body { font-size: clamp(1.1875rem, 0.9rem + 0.4vw, 1.375rem); }
+
+    h1, h2 { font-size: clamp(2.75rem, 2rem + 1vw, 3.25rem); }
+
+    h3 { font-size: 1.15em; }
+
+    .wrap { width: min(100% - 6rem, 101rem); }
+
+    .textseite { width: min(100% - 6rem, 46rem); }
+
+    main > section[id] {
+        display: flex;
+        flex-direction: column;
         justify-content: center;
-    }
-    .grid-item-ut{
-        grid-column-start: 1;
-        grid-column-end: 2;
-    }
-    .grid-item-b{
-        margin: auto;
-        margin-bottom: 0px;
-    }
-    
-    .mainhome{
-        grid-template-columns: 1fr;
-        row-gap: 50px;
+        min-height: 100vh;
+        min-height: 100svh;
+        padding-block: 2.5rem;
+        scroll-margin-top: 0;
     }
 
-    .infobox {
-        grid-column-start: 1;
-        grid-column-end: 2;
+    /* Lower than a screen, so the end of the services stays in view above it. */
+    main > #kontakt[id] {
+        min-height: 0;
+        padding-block: 4rem;
     }
-    .ueberuns {
-        grid-column-start: 1;
-        grid-column-end: 2;
+
+    /* The header (logo and padding) shares the first screen. */
+    main > .start[id] {
+        min-height: calc(100vh - 7.25rem);
+        min-height: calc(100svh - 7.25rem);
+    }
+
+    .willkommen {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        gap: 4rem;
+    }
+
+    .willkommen .titelzeile { margin-bottom: 2.25rem; }
+
+    .willkommen .lead { margin-bottom: 2rem; }
+
+    .willkommen p:not(.lead) {
+        max-width: 52rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .willkommen .aktionen { margin-top: 2.5rem; }
+
+    .punkte-start { width: min(100%, 36rem); }
+
+    .titelzeile { margin-bottom: 1.5rem; }
+
+    /* Four equally high service cards. The note is as high as two of them plus the
+       gap between; the row height leaves room for its text, which wraps more on
+       narrower windows. */
+    .karten { grid-auto-rows: minmax(16rem, 1fr); }
+
+    .karten .karte { align-content: center; }
+
+    .hinweis {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        min-height: calc(50% - 0.625rem);
+    }
+
+    .hinweis .button { margin-top: auto; }
+
+    /* Three narrow cards: keeps the e-mail address inside its card. */
+    .kontakt-liste { font-size: 1.05rem; }
+}
+
+@media (min-width: 75rem) {
+    .karten { grid-auto-rows: minmax(14.5rem, 1fr); }
+
+    .hinweis { padding: 2rem; }
+    /* Contact cards: icon at the top, details close below it. */
+    .kontakt-liste {
+        grid-template-columns: repeat(3, minmax(0, 28rem));
+        justify-content: space-between;
+        gap: 1.5rem;
+    }
+
+    .kontakt-liste .karte {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        min-height: 18rem;
+        padding: 2rem;
+        font-size: clamp(1.1rem, 1.5vw, 1.35rem); /* address stays on two lines */
+    }
+
+    .kontakt-liste .symbol { margin-bottom: auto; }
+
+    .kontakt-liste p { margin-top: 1rem; }
+
+    /* The section keeps its height, whatever the cards need. */
+    main > #kontakt[id] { min-height: calc(min(45vh, 26rem) + 13.7rem); }
+
+    .hinweis .symbol,
+    .kontakt-liste .symbol {
+        width: 4.5rem;
+        height: 4.5rem;
+    }
+
+    .hinweis .symbol .icon,
+    .kontakt-liste .symbol .icon {
+        width: 2.75rem;
+        height: 2.75rem;
     }
 }
 
-/*Fußzeile*/
+@media (min-width: 100rem) {
+    .karten { grid-auto-rows: minmax(12.75rem, 1fr); }
+}
+
+/* Text pages */
+
+.textseite {
+    max-width: 46rem;
+    hyphens: auto;
+}
+
+.textseite h2 {
+    margin-top: 2rem;
+    font-size: 1.35rem;
+}
+
+/* Footer */
 
 footer {
-    text-align: justify;
-    background-color: #D61031;
-    margin-top: 5%;
-    height: 8vh;
-    
+    background: var(--gruen-tief);
+    color: var(--text-hell);
 }
 
-.footeritem {
-    max-height: 5px;
-    padding-left: 10%;
+footer .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.5rem;
 }
 
-.botlogo {
-    max-height: 8vh;
-    float: left;
+footer a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    color: inherit;
 }
 
+/* Pages without the moving dots show the circle standing still, next to the title and in the footer. */
+.still {
+    display: block;
+    flex: none;
+    background: var(--rot);
+    -webkit-mask: var(--punkte) center / contain no-repeat;
+    mask: var(--punkte) center / contain no-repeat;
+}
 
-/*Textseiten*/
-.infotext{
-    margin: auto;
-    width: 70%;
-    text-align: center;
-    margin-top: 5%;
-    background-color: rgb(233, 233, 233);
-    color: black;
-    box-shadow: 2px 2px lightgray;
-    border-radius: 20px;
-    padding: 1vh;
+/* Equal space on both sides keeps the circle exactly in the middle. */
+footer .sozial { flex: 1 1 0; }
+
+footer .sozial ~ .sozial { justify-content: flex-end; }
+
+.punkte-ziel.still { background-color: var(--text-hell); }
+
+footer a:focus-visible { outline-color: var(--text-hell); }
+
+.sozial {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+@media (max-width: 55.99rem) {
+    .willkommen { grid-template-columns: minmax(0, 1fr); }
+    /* Still dots next to each heading instead of the moving ones. */
+    .punkte-start { display: none; }
+
+    /* One row: social links, still white dot circle, legal links. Wraps with very large text. */
+    footer .wrap {
+        gap: 0.5rem;
+        font-size: 1rem;
+        overflow-wrap: normal;
+    }
+
+    footer .sozial {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 0;
+    }
+
+    footer .sozial ~ .sozial { align-items: flex-end; }
+
+    .punkte-ziel {
+        display: block;
+        width: 4rem;
+        background: var(--text-hell);
+        -webkit-mask: var(--punkte) center / contain no-repeat;
+        mask: var(--punkte) center / contain no-repeat;
+    }
+
+    .punkte-platz {
+        display: block;
+        width: 3.5rem;
+        background: var(--rot);
+        -webkit-mask: var(--punkte) center / contain no-repeat;
+        mask: var(--punkte) center / contain no-repeat;
+    }
+
+    .dunkel .punkte-platz { background-color: var(--text-hell); }
+
+    .kopf.mit-menue .menue-knopf {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        width: 3rem;
+        height: 3rem;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--text);
+        cursor: pointer;
+    }
+
+    .menue-knopf .icon { width: 2.25rem; height: 2.25rem; }
+
+    .menue-knopf:focus-visible { outline: 3px solid var(--text); }
+
+    /* Logo and menu icon share one row; calling stays on the page itself. */
+    .kopf nav > a.button { display: none; }
+
+    .kopf.mit-menue .wrap {
+        flex-wrap: nowrap;
+    }
+
+    .kopf.mit-menue .logo { min-width: 0; }
+
+    .kopf.mit-menue .logo img { max-width: 100%; }
+
+    .kopf.mit-menue { position: relative; }
+
+    /* The open menu lies below the header, over the page. */
+    .kopf.mit-menue .menue-links {
+        display: none;
+        position: absolute;
+        z-index: 2;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        padding: 0.5rem 1rem;
+        background: var(--grund);
+        border-bottom: 1px solid var(--rand);
+    }
+
+    .kopf.mit-menue .menue-links.offen { display: flex; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .punkte:not(.bewegt), .punkte:not(.bewegt) circle { animation: none; }
+}
+
+/* Windows high contrast: masks and SVG fills need a system colour to stay visible. */
+@media (forced-colors: active) {
+    .punkte { fill: CanvasText !important; }
+
+    .punkte-platz:empty,
+    .punkte-ziel:empty {
+        forced-color-adjust: none;
+        background-color: transparent;
+    }
+
+    .still:empty { background-color: CanvasText; }
+
+    .symbol { border: 1px solid CanvasText; }
+}
+
+@media (forced-colors: active) and (max-width: 55.99rem) {
+    .punkte-platz:empty,
+    .punkte-ziel:empty { background-color: CanvasText; }
 }
